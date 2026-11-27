@@ -1,0 +1,139 @@
+@font-face {
+	font-family: 'Plus Jakarta Sans';
+	src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
+	font-weight: 200 800;
+	font-style: normal;
+	font-display: swap;
+}
+:root {
+	--ks-primary: #0f5c4d;
+	--ks-ink: #17211e;
+	--ks-muted: #56635e;
+	--ks-paper: #f6f4ee;
+	--ks-surface: #fff;
+	--ks-line: #dcdcd2;
+	--ks-sun: #f2c14e;
+	--ks-radius: 12px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--ks-paper); color: var(--ks-ink); font: 400 17px/1.6 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; }
+img { max-width: 100%; height: auto; }
+a { color: var(--ks-primary); }
+h1, h2, h3 { line-height: 1.15; letter-spacing: -.02em; margin: 0 0 .5em; text-wrap: balance; }
+h1 { font-size: clamp(2.2rem, 5.2vw, 3.75rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; }
+h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -.01em; }
+:focus-visible { outline: 3px solid var(--ks-sun); outline-offset: 2px; }
+.ks-container { width: min(1160px, 100% - 32px); margin-inline: auto; }
+.ks-muted { color: var(--ks-muted); }
+.ks-skip { position: absolute; left: -9999px; top: 8px; background: var(--ks-ink); color: #fff; padding: 8px 14px; border-radius: 6px; z-index: 100; }
+.ks-skip:focus { left: 8px; }
+
+.ks-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .5rem 1.15rem; border: 1.5px solid var(--ks-ink); border-radius: 8px; background: transparent; color: var(--ks-ink); font-weight: 700; font-size: .95rem; text-decoration: none; transition: background .15s, color .15s, transform .15s; }
+.ks-btn:hover { background: var(--ks-ink); color: #fff; }
+.ks-btn-primary { background: var(--ks-primary); border-color: var(--ks-primary); color: #fff; }
+.ks-btn-primary:hover { background: var(--ks-ink); border-color: var(--ks-ink); }
+.ks-btn-lg { min-height: 52px; padding: .6rem 1.5rem; font-size: 1.02rem; }
+.ks-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+.ks-header { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--ks-paper) 94%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ks-line); }
+.admin-bar .ks-header { top: 32px; }
+.ks-header-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
+.ks-brand a { display: inline-flex; align-items: center; gap: .55rem; color: var(--ks-ink); font-weight: 800; font-size: 1.1rem; letter-spacing: -.01em; text-decoration: none; }
+.ks-brand img { max-height: 48px; width: auto; display: block; }
+.ks-mark { position: relative; width: 22px; height: 22px; flex: none; }
+.ks-mark::before, .ks-mark::after { content: ''; position: absolute; background: var(--ks-primary); border-radius: 2px; }
+.ks-mark::before { inset: 0 7px; }
+.ks-mark::after { inset: 7px 0; }
+.ks-nav { display: flex; align-items: center; gap: 1.5rem; }
+.ks-nav ul { display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0; }
+.ks-nav li a { color: var(--ks-ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.ks-nav li a:hover { color: var(--ks-primary); text-decoration: underline; text-underline-offset: 4px; }
+.ks-menu-toggle { display: none; min-height: 44px; padding: 0 .9rem; font: inherit; font-weight: 700; background: none; border: 1.5px solid var(--ks-ink); border-radius: 8px; color: var(--ks-ink); }
+
+.ks-hero { padding: clamp(2.5rem, 7vw, 5.5rem) 0; }
+.ks-hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.ks-hero-copy p { font-size: 1.15rem; max-width: 34em; color: var(--ks-muted); margin: 0; }
+
+/* Kartu jam buka berbentuk karcis antrean. */
+.ks-ticket { position: relative; background: var(--ks-surface); border-radius: var(--ks-radius); box-shadow: 0 1px 0 var(--ks-line), 0 18px 40px -24px rgb(23 33 30 / .35); }
+.ks-ticket-top { background: var(--ks-primary); color: #fff; padding: 1.1rem 1.35rem 1.25rem; border-radius: var(--ks-radius) var(--ks-radius) 0 0; }
+.ks-ticket-top span { display: block; font-size: .85rem; opacity: .85; }
+.ks-ticket-top strong { font-size: 1.4rem; font-weight: 800; letter-spacing: -.01em; }
+.ks-ticket ul { list-style: none; margin: 0; padding: .9rem 1.35rem 1.1rem; border-top: 2px dashed var(--ks-line); position: relative; }
+.ks-ticket ul::before, .ks-ticket ul::after { content: ''; position: absolute; top: -10px; width: 18px; height: 18px; border-radius: 50%; background: var(--ks-paper); }
+.ks-ticket ul::before { left: -9px; }
+.ks-ticket ul::after { right: -9px; }
+.ks-ticket li { display: flex; justify-content: space-between; gap: 1rem; padding: .32rem 0; font-size: .95rem; color: var(--ks-muted); font-variant-numeric: tabular-nums; }
+.ks-ticket li.is-today { color: var(--ks-ink); font-weight: 700; }
+
+.ks-ticket li a { color: inherit; font-weight: 600; }
+.ks-clinics { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; }
+.ks-clinics > li { background: var(--ks-surface); border-radius: var(--ks-radius); padding: 1.25rem 1.35rem; display: flex; flex-direction: column; }
+.ks-clinics h3 { margin-bottom: .15em; }
+.ks-clinics p { margin: 0 0 .5rem; font-size: .96rem; }
+.ks-clinics summary { cursor: pointer; font-weight: 600; font-size: .95rem; }
+.ks-clinics .ks-actions { margin-top: auto; padding-top: 1rem; }
+.ks-open { color: var(--ks-primary); font-weight: 700; }
+.ks-hours { list-style: none; margin: .5rem 0 0; padding: 0; font-size: .92rem; color: var(--ks-muted); font-variant-numeric: tabular-nums; }
+.ks-hours li { display: flex; justify-content: space-between; padding: .15rem 0; }
+.ks-split-grid.is-single { grid-template-columns: minmax(0, 760px); }
+.ks-section { padding: clamp(2.75rem, 6vw, 4.5rem) 0; }
+.ks-band { background: var(--ks-primary); color: #fff; }
+.ks-services { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ks-ink); }
+.ks-services li { padding: 1.15rem 1.5rem 1.15rem 0; border-bottom: 1px solid var(--ks-line); }
+.ks-services p { margin: 0; color: var(--ks-muted); font-size: .96rem; }
+.ks-services h3 { margin-bottom: .3em; }
+.ks-steps { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: s; }
+.ks-steps li { counter-increment: s; }
+.ks-steps li::before { content: counter(s); display: block; font-size: 2.75rem; font-weight: 800; line-height: 1; margin-bottom: .6rem; color: var(--ks-sun); }
+.ks-steps p { margin: 0; opacity: .88; font-size: .98rem; }
+.ks-doctors { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.25rem; }
+.ks-doctors li { display: flex; gap: 1rem; align-items: center; background: var(--ks-surface); border-radius: var(--ks-radius); padding: 1rem 1.15rem; }
+.ks-doctors img, .ks-initial { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; flex: none; }
+.ks-initial { display: grid; place-items: center; background: color-mix(in srgb, var(--ks-primary) 14%, white); color: var(--ks-primary); font-weight: 800; font-size: 1.5rem; }
+.ks-doctors h3 { margin: 0; font-size: 1.05rem; }
+.ks-doctors p { margin: 0; font-size: .92rem; }
+.ks-split-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 4rem); }
+.ks-address { font-size: 1.15rem; }
+.ks-faq details { border-top: 1px solid var(--ks-line); padding: .75rem 0; }
+.ks-faq details:last-child { border-bottom: 1px solid var(--ks-line); }
+.ks-faq summary { font-weight: 700; cursor: pointer; }
+.ks-faq details p { margin: .5rem 0 0; color: var(--ks-muted); }
+
+.ks-page { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.ks-prose { max-width: 760px; }
+.ks-prose > h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); }
+.ks-posts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.25rem; margin-top: 1.5rem; }
+.ks-card { background: var(--ks-surface); border-radius: var(--ks-radius); padding: 1.25rem; }
+.ks-card h2 { font-size: 1.2rem; }
+.ks-card h2 a { color: inherit; text-decoration: none; }
+
+.ks-footer { background: var(--ks-ink); color: #dfe6e3; padding-top: 2.5rem; font-size: .95rem; }
+.ks-footer a { color: #fff; }
+.ks-footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; padding-bottom: 2rem; }
+.ks-footer-grid p { margin: 0 0 .35rem; }
+.ks-footer ul { list-style: none; padding: 0; margin: .5rem 0 0; }
+.ks-footer-name { display: block; color: #fff; font-size: 1.1rem; margin-bottom: .35rem; }
+.ks-emergency { border-left: 3px solid var(--ks-sun); padding-left: .9rem; }
+.ks-copy { border-top: 1px solid #36423e; padding-block: 1rem; font-size: .85rem; color: #a9b5b0; }
+
+@media (max-width: 860px) {
+	.ks-hero-grid, .ks-split-grid, .ks-footer-grid, .ks-steps { grid-template-columns: minmax(0, 1fr); }
+	.ks-services { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.ks-menu-toggle { display: inline-block; }
+	.ks-nav { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; align-items: stretch; padding: 1rem 16px 1.25rem; background: var(--ks-paper); border-bottom: 1px solid var(--ks-line); }
+	.ks-nav.is-open { display: flex; }
+	.ks-nav ul { flex-direction: column; gap: .25rem; }
+	.ks-nav li a { display: block; padding: .6rem 0; }
+}
+@media (max-width: 782px) { .admin-bar .ks-header { top: 46px; } }
+@media (max-width: 560px) {
+	body { font-size: 16px; }
+	.ks-services { grid-template-columns: minmax(0, 1fr); }
+	.ks-actions .ks-btn { flex: 1 1 100%; }
+}
+.ks-nav-link { color: var(--ks-ink); text-decoration: none; font-weight: 600; font-size: .95rem; }
+.ks-nav-link:hover { color: var(--ks-primary); }

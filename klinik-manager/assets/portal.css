@@ -1,0 +1,483 @@
+/* Cangkang aplikasi: dipakai halaman masuk, portal, halaman klinik, dan info antrean. */
+@font-face { font-family: "Plus Jakarta Sans"; src: url("fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
+:root {
+	--a-bg: #f3f5f9; --a-surface: #fff; --a-ink: #131a33; --a-muted: #525c78; --a-line: #d8deea;
+	--a-accent: #021d3d; --a-on-accent: #fff; --a-marker: #ffdc4f; --a-tint: color-mix(in srgb, var(--a-accent) 9%, white); --a-deep: color-mix(in srgb, var(--a-accent) 70%, #0b1024); --a-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M26 18h4v8h8v4h-8v8h-4v-8h-8v-4h8z' fill='%23fff' fill-opacity='.07'/%3E%3C/svg%3E");
+}
+body.klinik-app { margin: 0; background: var(--a-bg); color: var(--a-ink); font: 15px/1.55 "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.klinik-app *, .klinik-app *::before { box-sizing: border-box; }
+.klinik-app a { color: var(--a-link, var(--a-accent)); }
+.klinik-app h1, .klinik-app h2, .klinik-app h3 { line-height: 1.2; }
+.klinik-app :focus-visible { outline: 2px solid var(--a-accent); outline-offset: 2px; }
+
+.app-top { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 58px; padding: 6px max(16px, env(safe-area-inset-right, 0px)) 6px max(16px, env(safe-area-inset-left, 0px)); background: var(--a-surface); border-bottom: 1px solid var(--a-line); flex-wrap: wrap; }
+.klinik-app .app-brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--a-ink); text-decoration: none; white-space: nowrap; }
+.app-brand img { width: 34px; height: 34px; object-fit: contain; }
+.app-nav { display: flex; align-items: center; gap: 4px; overflow-x: auto; max-width: 100%; }
+.klinik-app .app-nav a { padding: 6px 10px; border-radius: 6px; color: var(--a-muted); text-decoration: none; font-weight: 600; font-size: 14px; white-space: nowrap; }
+.klinik-app .app-nav a:hover { background: var(--a-bg); color: var(--a-ink); }
+.klinik-app .app-nav a.is-active { background: var(--a-accent); color: var(--a-on-accent); }
+.app-user { color: var(--a-muted); font-size: 13px; padding-inline: 8px; white-space: nowrap; }
+.app-main { padding: 8px max(16px, env(safe-area-inset-right, 0px)) 40px max(16px, env(safe-area-inset-left, 0px)); max-width: 1272px; margin-inline: auto; }
+
+.klinik-app .klinik-wrap { --k-accent: var(--a-accent); --k-accent-soft: color-mix(in srgb, var(--a-accent) 14%, white); --k-ink: #131a33; --k-muted: #525c78; --k-line: #d8deea; margin: 0; max-width: none; }
+.klinik-app .klinik-wrap h1 { font-size: 26px; }
+.klinik-app .k-btn-primary { background: var(--a-accent); border-color: var(--a-accent); color: var(--a-on-accent) !important; }
+.klinik-app .k-btn-primary:hover { background: color-mix(in srgb, var(--a-accent) 82%, black); }
+.klinik-app .k-badge.is-in_progress { color: var(--a-on-accent); }
+.klinik-app .k-switch { background: var(--k-accent-soft, #e4e9fe); }
+.klinik-app input:not([type=checkbox]):not([type=radio]), .klinik-app select, .klinik-app textarea { font: inherit; color: inherit; background: #fff; border: 1px solid #b4bdd2; border-radius: 6px; padding: 6px 9px; min-height: 38px; max-width: 100%; }
+.klinik-app textarea { width: 100%; }
+.klinik-app .k-search { flex-wrap: wrap; }
+.klinik-app code { background: #eef1f7; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+.k-pad { padding: 14px 18px 0; }
+.k-flash { padding: 10px 14px; border-radius: 8px; margin: 12px 0; font-weight: 600; }
+.k-flash.is-ok { background: #dcf3ea; color: #0a5c40; }
+.k-flash.is-bad { background: #fbe6e4; color: #7a1a14; }
+.k-linkcode { font: 700 22px ui-monospace, Menlo, monospace; letter-spacing: .1em; text-align: center; padding: 10px; background: color-mix(in srgb, var(--a-accent) 14%, white); border-radius: 8px; overflow-wrap: anywhere; }
+.screen-reader { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Masuk dan daftar */
+.app-bare { min-height: 100vh; }
+.auth-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); min-height: 100vh; }
+.auth-brand { position: relative; display: flex; align-items: flex-end; padding: clamp(28px, 5vw, 64px); background-color: var(--a-accent); background-size: cover; background-position: center; color: var(--a-on-accent); }
+.auth-brand.has-image { color: #fff; }
+.auth-brand.has-image::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgb(5 10 30 / .8), rgb(5 10 30 / .1) 70%); }
+.auth-brand-inner { position: relative; display: grid; gap: 12px; max-width: 460px; }
+.auth-logo { width: 96px; height: 96px; object-fit: contain; background: #fff; border-radius: 16px; padding: 8px; }
+.auth-brand-title { margin: 0; font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+.auth-brand-text { margin: 0; font-size: 17px; opacity: .92; white-space: pre-line; }
+.auth-panel { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 16px; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px)); background: var(--a-surface); }
+.auth-box { width: 100%; max-width: 400px; margin-block: auto; }
+.auth-box h1 { margin: 0 0 4px; font-size: 26px; letter-spacing: -.01em; }
+.auth-lead { margin: 0 0 16px; color: var(--a-muted); }
+.auth-logo-sm { display: none; width: 72px; height: 72px; object-fit: contain; margin-bottom: 12px; }
+.auth-tabs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; padding: 4px; margin-bottom: 20px; background: var(--a-bg); border-radius: 10px; }
+.klinik-app .auth-tabs a { padding: 8px; text-align: center; border-radius: 7px; color: var(--a-muted); font-weight: 600; font-size: 14px; text-decoration: none; }
+.klinik-app .auth-tabs a.is-active { background: var(--a-surface); color: var(--a-ink); box-shadow: 0 1px 3px rgb(10 20 60 / .15); }
+.auth-form { display: grid; gap: 14px; margin-bottom: 12px; }
+.auth-hp { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+.auth-row { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 14px; }
+.klinik-app .auth-submit { min-height: 46px; font-size: 15px; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 44px !important; }
+.pass-wrap button { position: absolute; right: 4px; top: 4px; width: 38px; height: 38px; display: grid; place-items: center; background: none; border: 0; color: var(--a-muted); cursor: pointer; }
+.pass-wrap .k-icon { width: 20px; height: 20px; }
+.field { display: grid; gap: 4px; }
+.field label { font-weight: 600; }
+.field input { width: 100%; min-height: 46px !important; }
+.field small { color: var(--a-muted); }
+.check { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.check input { margin-top: 3px; }
+.auth-links { margin: 8px 0 0; font-size: 14px; text-align: center; color: var(--a-muted); }
+.auth-foot { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; width: 100%; max-width: 400px; font-size: 13px; color: var(--a-muted); }
+@media (max-width: 820px) {
+	.auth-split { grid-template-columns: minmax(0, 1fr); }
+	.auth-brand { display: none; }
+	.auth-logo-sm { display: block; }
+}
+
+.p-file { margin-bottom: 24px; }
+.p-file-head { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; align-items: flex-start; margin-bottom: 10px; }
+.p-file-head h2 { font-size: 20px; margin: 0; }
+.p-file-head p { margin: 0; }
+.p-allergy { background: #fbe6e4; color: #7a1a14; padding: 4px 10px; border-radius: 6px; font-weight: 600; }
+.portal-pasien h3 { font-size: 15px; margin: 0 0 8px; color: var(--a-ink); }
+.portal-pasien .k-list p { margin: 3px 0 0; }
+.p-dx { font-weight: 700; }
+.p-inline { margin-top: 4px; }
+.p-follow { margin: 10px 0 0; padding-top: 10px; border-top: 1px solid var(--a-line); }
+.p-link form { flex-wrap: wrap; }
+
+.q-list-page h1 { font-size: 30px; margin: 16px 0 4px; }
+.q-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px; }
+.klinik-app .q-list a { display: grid; gap: 4px; padding: 18px; background: var(--a-surface); border: 1px solid var(--a-line); border-radius: 12px; color: inherit; text-decoration: none; }
+.klinik-app .q-list a:hover { border-color: var(--q-accent); }
+.q-card-head { display: flex; align-items: center; gap: 10px; }
+.q-card-head img { width: 40px; height: 40px; object-fit: contain; }
+.q-now-small { font-size: 52px; font-weight: 800; color: var(--q-accent); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.q-open { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; font-weight: 700; color: var(--q-accent); }
+.q-open .k-icon { width: 16px; height: 16px; }
+
+/* Layar antrean untuk TV ruang tunggu */
+body.klinik-tv { background: #070b1a; }
+.tv { --tv-bg: color-mix(in srgb, var(--a-accent) 26%, #070b1a); --tv-panel: rgb(255 255 255 / .08); --tv-line: rgb(255 255 255 / .16); --tv-muted: #c3cbe6; height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; gap: clamp(10px, 1.6vh, 20px); padding: clamp(12px, 2.4vh, 28px) clamp(16px, 2.4vw, 36px); color: #fff; background: radial-gradient(1200px 700px at 12% -10%, color-mix(in srgb, var(--a-accent) 62%, transparent), transparent 70%), linear-gradient(160deg, var(--tv-bg), #070b1a 85%); }
+.tv-top { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: clamp(12px, 2vw, 32px); align-items: center; }
+.tv-brand { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.tv-brand img { width: clamp(52px, 6.5vh, 84px); height: clamp(52px, 6.5vh, 84px); object-fit: contain; background: #fff; border-radius: 14px; padding: 6px; }
+.tv-brand h1 { margin: 0; font-size: clamp(22px, 3.2vh, 40px); font-weight: 800; letter-spacing: -.01em; }
+.tv-brand p { margin: 0; color: var(--tv-muted); font-size: clamp(13px, 1.7vh, 20px); }
+.tv-clock { display: flex; align-items: center; gap: 12px; }
+.tv-clock .k-icon { width: clamp(34px, 5vh, 56px); height: clamp(34px, 5vh, 56px); color: var(--tv-muted); }
+.tv-clock > div { display: grid; }
+.tv-clock strong { font-size: clamp(30px, 5.4vh, 64px); line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+.tv-clock span { color: var(--tv-muted); font-size: clamp(12px, 1.6vh, 18px); }
+.tv-tools { display: flex; gap: 8px; transition: opacity .3s; }
+.tv-tools button { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 0 12px; color: #fff; font: 600 14px system-ui, sans-serif; background: var(--tv-panel); border: 1px solid var(--tv-line); border-radius: 10px; cursor: pointer; }
+.tv-tools button:hover { background: rgb(255 255 255 / .18); }
+.tv-tools button[aria-pressed="true"] { background: var(--a-accent); color: var(--a-on-accent); }
+.tv-tools .k-icon { width: 20px; height: 20px; display: block; }
+.klinik-app .tv :focus-visible { outline-color: #fff; }
+.is-fullscreen.is-idle { cursor: none; }
+.is-fullscreen.is-idle .tv-tools { opacity: 0; }
+.tv-notice { margin: 0; padding: 10px 16px; border-radius: 10px; background: #ffdc4f; color: #131a33; font-weight: 700; font-size: clamp(15px, 2vh, 22px); text-align: center; }
+.tv-grid { flex: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(10px, 1.6vw, 22px); min-height: 0; }
+.tv-grid section { display: flex; flex-direction: column; min-height: 0; padding: clamp(14px, 2.4vh, 28px) clamp(16px, 2vw, 30px); border-radius: 20px; }
+.tv-grid h2 { display: flex; align-items: center; gap: 10px; margin: 0 0 clamp(8px, 1.6vh, 18px); font-size: clamp(17px, 2.6vh, 30px); font-weight: 700; }
+.tv-grid h2 .k-icon { width: 1.2em; height: 1.2em; }
+.tv-now { background: var(--a-accent); color: var(--a-on-accent); box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--a-accent) 80%, #000); }
+.tv-now.is-called { animation: tv-called 1.2s ease-out 3; }
+@keyframes tv-called { 0% { box-shadow: 0 0 0 0 rgb(255 255 255 / .75); } 100% { box-shadow: 0 0 0 20px rgb(255 255 255 / 0); } }
+.tv-next { background: var(--tv-panel); border: 1px solid var(--tv-line); }
+.tv-nums { flex: 1; display: flex; flex-wrap: wrap; gap: clamp(8px, 1.4vh, 16px) clamp(16px, 2.6vw, 40px); align-content: center; justify-content: center; }
+.tv-tile { display: grid; justify-items: center; text-align: center; }
+.tv-tile strong { font-weight: 800; line-height: .95; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.tv-tile span { font-size: clamp(13px, 2vh, 24px); opacity: .9; }
+.tv-now .tv-tile strong { font-size: clamp(110px, 34vh, 400px); }
+.tv-now .tv-tile:nth-child(2) strong, .tv-now .tv-tile:nth-child(2) ~ .tv-tile strong, .tv-now .tv-tile:has(+ .tv-tile) strong { font-size: clamp(72px, 26vh, 300px); }
+.tv-next .tv-nums { align-content: center; }
+.tv-next .tv-tile { min-width: 26%; }
+.tv-next .tv-tile strong { font-size: clamp(52px, 17vh, 200px); }
+.tv-none { margin: 0; font-size: clamp(22px, 4vh, 44px); opacity: .85; font-weight: 600; }
+.tv-foot { display: grid; gap: clamp(6px, 1vh, 12px); }
+.tv-stats { display: flex; flex-wrap: wrap; gap: 8px clamp(16px, 3vw, 44px); align-items: center; color: var(--tv-muted); font-size: clamp(14px, 2vh, 22px); }
+.tv-stats > span { display: inline-flex; align-items: center; gap: 8px; }
+.tv-stats .k-icon { width: 1.2em; height: 1.2em; }
+.tv-stats strong { color: #fff; font-size: 1.3em; }
+.tv-offline { color: #ffdc4f; font-weight: 700; }
+.tv-marquee { display: flex; align-items: center; gap: 12px; padding: 8px 14px; border-radius: 10px; background: var(--tv-panel); overflow: hidden; font-size: clamp(15px, 2.2vh, 26px); }
+.tv-marquee .k-icon { flex: none; width: 1.3em; height: 1.3em; }
+.tv-marquee-track { overflow: hidden; flex: 1; white-space: nowrap; }
+.tv-marquee-track span { display: inline-block; padding-left: 100%; animation: tv-run 26s linear infinite; }
+@keyframes tv-run { to { transform: translateX(-100%); } }
+.tv-credit { color: var(--tv-muted); text-align: right; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) {
+	.tv-now.is-called { animation: none; }
+	.tv-marquee-track span { animation: none; padding-left: 0; white-space: normal; }
+}
+@media (max-width: 760px) {
+	.tv { height: auto; min-height: 100vh; }
+	.tv-top { grid-template-columns: minmax(0, 1fr) auto; }
+	.tv-brand { grid-column: 1 / -1; }
+	.tv-brand h1 { font-size: 22px; }
+	.tv-tool-label { display: none; }
+	.tv-grid { grid-template-columns: minmax(0, 1fr); }
+	.tv-now .tv-tile strong { font-size: 120px; }
+	.tv-next .tv-tile strong { font-size: 56px; }
+	.klinik-app .k-table { min-width: 640px; }
+}
+.klinik-app .klinik-wrap a:not(.k-btn):not(.k-link-btn) { color: var(--a-link); }
+.klinik-app .klinik-wrap a.k-link-btn { color: var(--a-link); border-color: var(--a-accent); }
+.klinik-app .klinik-wrap a.k-link-btn:hover { background: var(--a-accent); color: var(--a-on-accent); }
+.klinik-app .wp-header-end { display: none; }
+
+/* Menu utama portal staf */
+.app-shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+.app-shell .app-main { width: 100%; margin: 0; max-width: none; padding-inline: clamp(16px, 2.4vw, 32px); }
+.app-side { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; gap: 14px; padding: 16px 12px; color: #fff; background: color-mix(in srgb, var(--a-accent) 24%, #0b1024); }
+.klinik-app .side-brand { display: flex; align-items: center; gap: 10px; padding: 4px 8px; color: #fff; font-weight: 800; font-size: 16px; line-height: 1.2; text-decoration: none; }
+.side-brand img { width: 40px; height: 40px; object-fit: contain; background: #fff; border-radius: 10px; padding: 3px; flex: none; }
+.side-nav { display: grid; gap: 4px; align-content: start; flex: 1; overflow-y: auto; }
+.klinik-app .side-nav a, .klinik-app .side-foot a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 8px 12px; border-radius: 10px; color: #e7ebfa; font-size: 15px; font-weight: 600; text-decoration: none; }
+.side-nav .k-icon, .side-foot .k-icon { width: 22px; height: 22px; flex: none; }
+.klinik-app .side-nav a:hover, .klinik-app .side-foot a:hover { background: rgb(255 255 255 / .12); color: #fff; }
+.klinik-app .side-nav a.is-active { background: #fff; color: #131a33; font-weight: 700; }
+.klinik-app .side-nav a:focus-visible, .klinik-app .side-foot a:focus-visible, .klinik-app .side-brand:focus-visible { outline-color: #fff; }
+.side-foot { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid rgb(255 255 255 / .18); }
+.side-foot > span { padding: 0 12px; color: #c3cbe6; font-size: 13px; }
+@media (max-width: 900px) {
+	.app-shell { display: block; }
+	.app-side { position: sticky; z-index: 20; height: auto; padding: 8px 8px 6px; gap: 6px; }
+	.side-nav { grid-auto-flow: column; grid-auto-columns: max-content; overflow-x: auto; overflow-y: hidden; }
+	.klinik-app .side-nav a { flex-direction: column; gap: 2px; min-height: 54px; padding: 6px 10px; font-size: 12px; }
+	.side-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 2px; border-top: 0; order: -1; position: absolute; right: 8px; top: 6px; }
+	.side-foot > span { display: none; }
+	.klinik-app .side-foot a { min-height: 36px; padding: 4px 8px; font-size: 13px; }
+}
+
+/* Halaman publik klinik: warna mengikuti brand */
+.cn { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px)); background: var(--a-surface); box-shadow: 0 1px 0 var(--a-line); }
+.klinik-app .cn-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--a-ink); font-weight: 800; font-size: 17px; text-decoration: none; }
+.cn-brand img { width: 40px; height: 40px; object-fit: contain; }
+.cn nav { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.klinik-app .cn-link { padding: 8px 12px; border-radius: 8px; color: var(--a-ink); font-weight: 600; font-size: 14px; text-decoration: none; }
+.klinik-app .cn-link:hover { background: var(--a-tint); }
+.klinik-app .cn-cta { padding: 9px 16px; border-radius: 8px; background: var(--a-accent); color: var(--a-on-accent); font-weight: 700; font-size: 14px; text-decoration: none; }
+
+.cl-hero, .pg-hero { position: relative; color: var(--a-on-accent); background-color: var(--a-accent); background-image: var(--pg-img, none), var(--a-plus), linear-gradient(135deg, var(--a-accent), var(--a-deep)); background-size: cover, 56px 56px, auto; background-position: center; }
+.cl-hero.has-image, .pg-hero[style] { color: #fff; }
+.cl-hero.has-image::before, .pg-hero[style]::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, rgb(5 10 30 / .82), rgb(5 10 30 / .35)); }
+.cl-hero-in { position: relative; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(20px, 5vw, 56px); align-items: center; max-width: 1120px; margin-inline: auto; padding: clamp(32px, 7vw, 76px) max(16px, env(safe-area-inset-right, 0px)) clamp(32px, 7vw, 76px) max(16px, env(safe-area-inset-left, 0px)); }
+.cl-copy { display: grid; gap: 14px; justify-items: start; }
+.cl-logo { width: 84px; height: 84px; object-fit: contain; background: #fff; border-radius: 18px; padding: 7px; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .5); }
+.cl-copy h1 { margin: 0; font-size: clamp(34px, 6vw, 60px); line-height: 1.04; font-weight: 800; letter-spacing: -.025em; text-wrap: balance; }
+.cl-tagline { margin: 0; font-size: clamp(17px, 2vw, 21px); opacity: .94; }
+.cl-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+.klinik-app .cl-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 50px; padding: 10px 20px; border-radius: 12px; background: var(--a-on-accent); color: var(--a-accent); font-weight: 700; text-decoration: none; transition: transform .12s; }
+.klinik-app .cl-btn:hover { transform: translateY(-2px); }
+.klinik-app .cl-hero.has-image .cl-btn { background: #fff; color: var(--a-deep); }
+.klinik-app .cl-btn.is-line, .klinik-app .cl-hero.has-image .cl-btn.is-line { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.cl-btn .k-icon { width: 20px; height: 20px; }
+.cl-live { display: grid; gap: 8px; padding: 18px 20px; border-radius: 18px; background: var(--a-surface); color: var(--a-ink); box-shadow: 0 24px 50px -28px rgb(5 10 40 / .7); }
+.cl-open { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--a-link); font-weight: 700; }
+.cl-open .k-icon { width: 18px; height: 18px; }
+.cl-live-num { display: grid; padding: 12px 14px; border-radius: 12px; background: var(--a-tint); }
+.cl-live-num span { color: var(--a-muted); font-size: 13px; }
+.cl-live-num strong { color: var(--a-link); font-size: clamp(46px, 7vw, 68px); line-height: 1.05; font-weight: 800; font-variant-numeric: tabular-nums; }
+.cl-live-sub { margin: 0; color: var(--a-muted); }
+.cl-live-sub strong { color: var(--a-ink); }
+.cl-live a { font-weight: 700; }
+
+.cl-section { padding: clamp(32px, 6vw, 60px) max(16px, env(safe-area-inset-right, 0px)) clamp(32px, 6vw, 60px) max(16px, env(safe-area-inset-left, 0px)); background: var(--a-surface); }
+.cl-section.is-tint { background: var(--a-tint); }
+.cl-in { max-width: 1120px; margin-inline: auto; }
+.cl-section h2, .cl-cta h2 { margin: 0 0 18px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 800; letter-spacing: -.02em; }
+.cl-section ul, .cf ul { list-style: none; margin: 0; padding: 0; }
+.cl-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+.cl-head h2 { margin: 0 !important; }
+.cl-arrows { display: flex; gap: 8px; }
+.cl-arrows button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--a-line); background: var(--a-surface); color: var(--a-ink); cursor: pointer; transition: border-color .12s, background .12s; }
+.cl-arrows button:hover:not(:disabled) { border-color: var(--a-accent); background: var(--a-tint); }
+.cl-arrows button:disabled { opacity: .35; cursor: default; }
+.cl-arrows .k-icon { width: 20px; height: 20px; }
+/* Layanan bergeser ke samping: geser jari di ponsel, tombol panah atau trackpad di desktop. */
+.cl-services { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 3 * 14px) / 3.4); gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: 2px; padding: 4px 2px 14px; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--a-accent) 35%, transparent) transparent; }
+.cl-services:focus-visible { outline: 2px solid var(--a-accent); outline-offset: 4px; border-radius: 12px; }
+.cl-services li { scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; min-height: 196px; padding: 18px; border-radius: 18px; background: color-mix(in srgb, var(--a-accent) calc(4% + var(--tone) * 3%), var(--a-surface)); border: 1px solid color-mix(in srgb, var(--a-accent) 14%, var(--a-line)); }
+.cl-ico { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; background: var(--a-accent); color: var(--a-on-accent); box-shadow: 0 10px 20px -12px var(--a-accent); }
+.cl-services li:nth-child(even) .cl-ico { background: var(--a-surface); color: var(--a-link); box-shadow: inset 0 0 0 1.5px var(--a-accent); }
+.cl-ico .k-icon { width: 26px; height: 26px; }
+.cl-services li a { margin-top: auto; font-weight: 700; color: var(--a-link); text-decoration: none; }
+.cl-services li a::after { content: " →"; }
+.cl-services h3, .cl-doctors h3 { margin: 0; font-size: 16px; }
+.cl-services p { margin: 2px 0 0; color: var(--a-muted); font-size: 14px; }
+.cl-doctors { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.cl-doctors li { display: flex; align-items: center; gap: 14px; padding: 14px; border-radius: 14px; background: var(--a-surface); }
+.cl-doctors img, .cl-initial { flex: none; width: 68px; height: 68px; border-radius: 50%; object-fit: cover; }
+.cl-initial { display: grid; place-items: center; background: var(--a-accent); color: var(--a-on-accent); font-size: 26px; font-weight: 800; }
+.cl-doctors p { margin: 0; color: var(--a-link); font-weight: 600; font-size: 14px; }
+.cl-doctors small { color: var(--a-muted); }
+.cl-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cl-panel { padding: 18px 20px; border: 1px solid var(--a-line); border-radius: 16px; }
+.cl-panel h2 { font-size: 20px; margin-bottom: 10px; }
+.cl-now { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 6px 12px; border-radius: 99px; background: var(--a-tint); color: var(--a-link); font-weight: 700; }
+.cl-now .k-icon { width: 18px; height: 18px; }
+.cl-hours { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.cl-hours th, .cl-hours td { padding: 7px 8px; text-align: left; border-bottom: 1px solid var(--a-line); font-weight: 500; }
+.cl-hours td { white-space: nowrap; }
+.cl-section, .cl-cta { scroll-margin-top: 72px; }
+.cl-hours thead th { color: var(--a-muted); font-size: 12.5px; font-weight: 600; }
+.cl-hours tbody th { font-weight: 600; white-space: nowrap; }
+.cl-hours tbody tr.is-closed td { color: var(--a-muted); }
+.cl-hours tbody tr.is-today { background: var(--a-tint); }
+.cl-hours tbody tr.is-today th, .cl-hours tbody tr.is-today td { font-weight: 700; color: var(--a-ink); }
+.cl-hours tbody th span { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 99px; background: var(--a-accent); color: var(--a-on-accent); font-size: 11px; font-weight: 700; }
+.cl-sub { margin: 16px 0 6px; font-size: 15px; }
+.cl-holidays li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px dashed var(--a-line); }
+.cl-holidays small { color: var(--a-muted); }
+.cl-hours-note { margin: 12px 0 0; color: var(--a-muted); font-size: 13px; }
+.cl-today { margin: 0; color: var(--a-ink); font-weight: 600; font-size: 14px; }
+.cl-address { margin: 0 0 12px; font-size: 16px; }
+.cl-contact { display: flex; flex-wrap: wrap; gap: 8px; }
+.klinik-app .cl-contact a { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border-radius: 10px; background: var(--a-tint); color: var(--a-link); font-weight: 700; text-decoration: none; }
+.cl-contact .k-icon { width: 18px; height: 18px; }
+.cl-cta { padding: 36px max(16px, env(safe-area-inset-right, 0px)) 36px max(16px, env(safe-area-inset-left, 0px)); background: linear-gradient(135deg, var(--a-accent), var(--a-deep)); color: var(--a-on-accent); }
+.cl-cta .cl-in { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+.cl-cta h2 { margin: 0; }
+
+.pg-in { position: relative; max-width: 800px; margin-inline: auto; padding: clamp(24px, 5vw, 44px) max(16px, env(safe-area-inset-right, 0px)) clamp(52px, 8vw, 76px) max(16px, env(safe-area-inset-left, 0px)); }
+.pg-in h1 { margin: 0; font-size: clamp(28px, 5vw, 42px); font-weight: 800; letter-spacing: -.02em; }
+.pg-in p { margin: 6px 0 0; font-size: 16px; opacity: .94; }
+.pg-sheet { position: relative; max-width: 800px; margin: -36px auto 32px; padding: clamp(16px, 3vw, 28px); background: var(--a-surface); border-radius: 18px; box-shadow: 0 20px 44px -30px rgb(10 15 50 / .6); }
+@media (max-width: 832px) { .pg-sheet { margin-inline: 12px; } }
+.klinik-app .pg-sheet .klinik-at { background: var(--a-tint); border-color: transparent; }
+.klinik-app .pg-sheet .klinik-public { --k-surface: var(--a-surface); }
+.klinik-app .pg-sheet :is(input, select, textarea):focus { border-color: var(--a-accent); }
+
+.cf { background: color-mix(in srgb, var(--a-accent) 22%, #0b1024); color: #dfe4f3; font-size: 14px; }
+.cf-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px 28px; max-width: 1120px; margin-inline: auto; padding: 28px max(16px, env(safe-area-inset-right, 0px)) 14px max(16px, env(safe-area-inset-left, 0px)); }
+.cf strong { color: #fff; }
+.cf p { margin: 4px 0 0; }
+.cf-links { display: grid; gap: 4px; align-content: start; }
+.klinik-app .cf a { color: #fff; }
+.cf-emergency { padding-left: 12px; border-left: 3px solid rgb(255 255 255 / .5); }
+.cf-credit { text-align: center; padding: 0 16px 14px; margin: 0; color: #aab3cf; font-size: 12.5px; }
+
+/* Masuk dan daftar akun mengikuti warna klinik */
+.auth-brand { background-image: var(--a-plus), linear-gradient(145deg, var(--a-accent), var(--a-deep)); background-size: 56px 56px, auto; }
+.auth-brand.has-image { background-size: cover; }
+.auth-panel { background: linear-gradient(180deg, var(--a-tint), var(--a-surface) 42%); }
+.klinik-app .auth-tabs { background: var(--a-tint); }
+.klinik-app .auth-tabs a.is-active { background: var(--a-accent); color: var(--a-on-accent); box-shadow: none; }
+.klinik-app .auth-box :is(input):focus { border-color: var(--a-accent); outline: 2px solid color-mix(in srgb, var(--a-accent) 30%, transparent); }
+.k-flash.is-warn { background: #fdf0d2; color: #6b4600; }
+@media (max-width: 1000px) { .cl-services { grid-auto-columns: calc((100% - 14px) / 2.25); } }
+@media (max-width: 760px) {
+	.cl-services { grid-auto-columns: 78%; margin-inline: -16px; padding-inline: 16px; scroll-padding-inline: 16px; scrollbar-width: none; }
+	.cl-services::-webkit-scrollbar { display: none; }
+	.cl-arrows { display: none; }
+	.cl-hours th, .cl-hours td { padding: 7px 4px; font-size: 14px; }
+	.cl-hours tbody th span { display: block; width: fit-content; margin: 2px 0 0; }
+	.cl-hero-in, .cl-two { grid-template-columns: minmax(0, 1fr); }
+	.cl-actions .cl-btn { flex: 1 1 100%; justify-content: center; }
+	.cn nav .cn-link { padding-inline: 8px; }
+}
+.klinik-app .klinik-notice { font-size: 13px; color: var(--a-muted); }
+.klinik-app .klinik-notice summary { cursor: pointer; font-weight: 600; }
+.klinik-app .klinik-notice ul { margin: 6px 0; padding-left: 18px; }
+@media (max-width: 760px) { .cl-body .cl-wrap { grid-template-columns: minmax(0, 1fr); } }
+
+/* ==========================================================================
+   Sistem tampilan 1.6: tombol tegas dan senada, dasbor premium.
+   Satu bentuk tombol untuk semua halaman: sudut 8px, garis 1.5px, tebal 700.
+   Warna utama tetap warna brand klinik; netral hangat dan biru malam sebagai dasar.
+   ========================================================================== */
+:root {
+	--a-bg: #f4f7fb; --a-ink: #0b1f3a; --a-muted: #56657d; --a-line: #dfe6ef; --a-night: #021d3d; --a-gold: #00d39e;
+	--a-r: 8px; --a-r-card: 14px;
+	--a-hover: color-mix(in srgb, var(--a-accent) 84%, black);
+	--a-shadow: 0 1px 2px rgb(11 18 38 / .05), 0 12px 32px -20px rgb(11 18 38 / .28);
+}
+.klinik-app .klinik-wrap { --k-ink: var(--a-ink); --k-muted: var(--a-muted); --k-line: var(--a-line); }
+
+/* Tombol */
+.klinik-app .k-btn, .klinik-app .cl-btn, .klinik-app .cn-cta, .klinik-app .klinik-btn {
+	display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+	min-height: 40px; padding: 0 16px; border: 1.5px solid color-mix(in srgb, var(--a-accent) 32%, var(--a-line)); border-radius: var(--a-r);
+	background: var(--a-surface); color: var(--a-ink) !important; font: inherit; font-weight: 700; font-size: 14px; letter-spacing: .005em; line-height: 1;
+	text-decoration: none; cursor: pointer; white-space: nowrap; transition: background .15s, border-color .15s, color .15s, transform .1s, box-shadow .15s;
+}
+.klinik-app .k-btn:hover { border-color: var(--a-accent); background: var(--a-tint); }
+.klinik-app .k-btn:active, .klinik-app .cl-btn:active, .klinik-app .cn-cta:active { transform: translateY(1px); }
+.klinik-app .k-btn-primary, .klinik-app .cn-cta, .klinik-app .klinik-btn { background: var(--a-accent); border-color: var(--a-accent); color: var(--a-on-accent) !important; box-shadow: 0 1px 0 rgb(255 255 255 / .18) inset, 0 8px 18px -12px var(--a-accent); }
+.klinik-app .k-btn-primary:hover, .klinik-app .cn-cta:hover, .klinik-app .klinik-btn:hover { background: var(--a-hover); border-color: var(--a-hover); }
+.klinik-app .k-btn-ghost { border-color: transparent; background: transparent; color: var(--a-muted) !important; box-shadow: none; }
+.klinik-app .k-btn-ghost:hover { background: var(--a-tint); color: var(--a-ink) !important; }
+.klinik-app .k-btn-danger { background: #a3211a; border-color: #a3211a; color: #fff !important; }
+.klinik-app .k-btn-danger:hover { background: #821a14; border-color: #821a14; }
+.klinik-app .auth-submit { min-height: 48px; font-size: 15px; }
+.klinik-app .cl-btn { min-height: 50px; padding: 0 22px; font-size: 15px; background: var(--a-on-accent); border-color: var(--a-on-accent); color: var(--a-accent) !important; }
+.klinik-app .cl-btn:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--a-on-accent) 88%, var(--a-accent)); }
+.klinik-app .cl-hero.has-image .cl-btn { background: #fff; border-color: #fff; color: var(--a-deep) !important; }
+.klinik-app .cl-btn.is-line, .klinik-app .cl-hero.has-image .cl-btn.is-line { background: transparent; border-color: currentColor; color: inherit !important; box-shadow: none; }
+.klinik-app .cl-arrows button { border-radius: var(--a-r); }
+.klinik-app input:not([type=checkbox]):not([type=radio]), .klinik-app select, .klinik-app textarea { border-radius: var(--a-r); border-color: #c5d0dd; }
+.klinik-app input:focus, .klinik-app select:focus, .klinik-app textarea:focus { outline: none; border-color: var(--a-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--a-accent) 18%, transparent); }
+
+/* Halaman masuk */
+.auth-roles { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0 0 18px; padding: 0; }
+.auth-roles li { padding: 4px 10px; border: 1.5px solid var(--a-line); border-radius: 6px; font-size: 12.5px; font-weight: 700; color: var(--a-muted); }
+.auth-panel { background: var(--a-surface); }
+.auth-brand:not(.has-image) { background-image: var(--a-plus), radial-gradient(700px 500px at 0 100%, color-mix(in srgb, var(--a-accent) 70%, transparent), transparent 70%), linear-gradient(160deg, color-mix(in srgb, var(--a-accent) 40%, var(--a-night)), var(--a-night)); background-size: 56px 56px, auto, auto; color: #fff; }
+.auth-brand-title { font-weight: 800; }
+.auth-brand-inner::after { content: ""; width: 56px; height: 3px; background: var(--a-gold); border-radius: 2px; order: -1; }
+
+/* Sapaan sesudah masuk */
+.k-welcome { display: flex; align-items: center; gap: 10px; margin: 14px 0 4px; padding: 10px 14px; border-radius: var(--a-r); background: var(--a-surface); border: 1.5px solid color-mix(in srgb, var(--a-accent) 30%, var(--a-line)); box-shadow: inset 4px 0 0 var(--a-accent); font-size: 14px; }
+.k-welcome .k-icon { width: 20px; height: 20px; flex: none; color: var(--a-link); }
+
+/* Dasbor premium */
+.app-side { background: radial-gradient(380px 240px at 0 0, color-mix(in srgb, var(--a-accent) 38%, transparent), transparent 72%), var(--a-night); border-right: 1px solid rgb(255 255 255 / .06); }
+.klinik-app .side-brand { padding: 6px 8px 16px; border-bottom: 1px solid rgb(0 211 158 / .35); border-radius: 0; }
+.side-brand img { border-radius: var(--a-r); }
+.klinik-app .side-nav a, .klinik-app .side-foot a { border-radius: var(--a-r); color: #c9cfe3; font-weight: 600; }
+.klinik-app .side-nav a:hover, .klinik-app .side-foot a:hover { background: rgb(255 255 255 / .07); color: #fff; }
+.klinik-app .side-nav a.is-active { background: rgb(255 255 255 / .1); color: #fff; box-shadow: inset 3px 0 0 var(--a-gold); }
+.klinik-app .side-nav a.is-active .k-icon { color: var(--a-gold); }
+.klinik-app .klinik-wrap h1 { font-size: 28px; font-weight: 800; letter-spacing: -.02em; }
+.klinik-app .k-head p { color: var(--a-muted); }
+.klinik-app .k-card, .klinik-app .k-stats > div { border-radius: var(--a-r-card); border-color: var(--a-line); box-shadow: var(--a-shadow); }
+.klinik-app .k-card h2 { font-size: 15px; font-weight: 800; letter-spacing: -.005em; }
+.klinik-app .k-stats > div { position: relative; overflow: hidden; padding: 16px 18px 18px; }
+.klinik-app .k-stats > div::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: color-mix(in srgb, var(--a-accent) 45%, var(--a-line)); }
+.klinik-app .k-stats > div:first-child { background: radial-gradient(240px 160px at 100% 0, color-mix(in srgb, var(--a-accent) 55%, transparent), transparent 70%), var(--a-night); border-color: var(--a-night); color: #fff; }
+.klinik-app .k-stats > div:first-child::before { background: var(--a-gold); }
+.klinik-app .k-stats > div:first-child span { color: #c9cfe3; }
+.klinik-app .k-stats strong { font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.klinik-app .k-table th { font-size: 11px; text-transform: uppercase; letter-spacing: .07em; color: var(--a-muted); background: color-mix(in srgb, var(--a-bg) 60%, white); }
+.klinik-app .k-table tbody tr:hover td { background: color-mix(in srgb, var(--a-accent) 4%, white); }
+.klinik-app .k-badge { border-radius: 6px; padding: 2px 8px; font-weight: 700; letter-spacing: .01em; }
+.klinik-app .k-badge.is-in_progress { background: var(--a-accent); }
+.klinik-app .k-savebar, .klinik-app .k-switch { border-radius: var(--a-r); }
+
+/* Atribut hidden selalu menang atas display kelas apa pun. */
+.klinik-app [hidden] { display: none !important; }
+
+/* ==========================================================================
+   Ponsel 1.7: navigasi di bawah (jangkauan ibu jari), digeser dengan jari.
+   ========================================================================== */
+.m-bar { display: none; }
+@media (max-width: 900px) {
+	/* Portal staf: bilah atas ringkas, menu utama pindah ke bawah dan bisa digeser. */
+	.app-side { position: sticky; top: 0; z-index: 30; display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 8px; height: auto; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top)); }
+	.klinik-app .side-brand { padding: 0; border: 0; font-size: 15px; min-width: 0; }
+	.klinik-app .side-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.side-brand img { width: 32px; height: 32px; }
+	.side-foot { position: static; display: flex; padding: 0; border: 0; order: 0; }
+	.side-nav {
+		position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+		display: flex; gap: 2px; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x proximity; overscroll-behavior-x: contain;
+		padding: 6px 8px max(6px, env(safe-area-inset-bottom)); background: var(--a-night);
+		box-shadow: 0 -10px 30px -12px rgb(2 20 44 / .55); scrollbar-width: none;
+	}
+	.side-nav::-webkit-scrollbar { display: none; }
+	.klinik-app .side-nav a { flex: 0 0 auto; min-width: 72px; flex-direction: column; justify-content: center; gap: 3px; min-height: 56px; padding: 6px 8px; font-size: 11.5px; text-align: center; scroll-snap-align: start; box-shadow: none !important; }
+	.klinik-app .side-nav a.is-active { background: rgb(255 255 255 / .12); color: #fff; }
+	.klinik-app .side-nav a.is-active::after { content: ""; width: 18px; height: 3px; border-radius: 2px; background: var(--a-gold); }
+	.side-nav .k-icon { width: 22px; height: 22px; }
+	.app-shell .app-main { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+
+	/* Kartu statistik digeser ke samping */
+	.klinik-app .k-stats { display: grid; grid-auto-flow: column; grid-auto-columns: 44%; grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 2px 16px 8px; scroll-padding-inline: 16px; scrollbar-width: none; }
+	.klinik-app .k-stats::-webkit-scrollbar { display: none; }
+	.klinik-app .k-stats > div { scroll-snap-align: start; }
+	.klinik-app .k-columns, .klinik-app .k-layout { grid-template-columns: minmax(0, 1fr); }
+
+	/* Input 16px agar iOS tidak memperbesar layar; target sentuh 44px. */
+	.klinik-app input:not([type=checkbox]):not([type=radio]), .klinik-app select, .klinik-app textarea { font-size: 16px; min-height: 44px; }
+	.klinik-app .k-btn { min-height: 44px; }
+
+	/* Halaman klinik: bilah aksi bawah, dokter digeser. */
+	.m-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 35; display: flex; gap: 4px; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); background: var(--a-surface); box-shadow: 0 -1px 0 var(--a-line), 0 -12px 30px -18px rgb(2 20 44 / .45); transition: transform .25s; }
+	.m-bar.is-off { transform: translateY(110%); }
+	.klinik-app .m-bar a { flex: 1; display: grid; justify-items: center; gap: 2px; min-height: 52px; padding: 6px 4px; border-radius: 10px; color: var(--a-ink); font-size: 11.5px; font-weight: 700; text-decoration: none; }
+	.klinik-app .m-bar a .k-icon { width: 22px; height: 22px; color: var(--a-link); }
+	.klinik-app .m-bar a.m-bar-main { flex: 1.8; grid-auto-flow: column; align-items: center; gap: 8px; background: var(--a-accent); color: var(--a-on-accent); font-size: 14px; }
+	.klinik-app .m-bar a.m-bar-main .k-icon { color: inherit; }
+	.klinik-app-klinik { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+	[data-swipe-m] { display: grid !important; grid-template-columns: none !important; grid-auto-flow: column; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: -16px; padding: 2px 16px 8px; scroll-padding-inline: 16px; scrollbar-width: none; }
+	[data-swipe-m]::-webkit-scrollbar { display: none; }
+	[data-swipe-m] > * { scroll-snap-align: start; }
+}
+/* Tabel menjadi kartu di layar sempit; label kolom diisi otomatis dari kepala tabel. */
+@media (max-width: 700px) {
+	.klinik-app .k-flush { overflow: visible; }
+	.klinik-app .k-table { min-width: 0 !important; }
+	.klinik-app .k-table thead { display: none; }
+	.klinik-app .k-table, .klinik-app .k-table tbody, .klinik-app .k-table tr, .klinik-app .k-table td { display: block; width: 100%; }
+	.klinik-app .k-table tr { padding: 12px 14px; border-bottom: 1px solid var(--a-line); }
+	.klinik-app .k-table tr:last-child { border-bottom: 0; }
+	.klinik-app .k-table td { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 8px; padding: 4px 0; border: 0; }
+	.klinik-app .k-table td[data-label]:not([data-label=""]) > * { grid-column: 2; }
+	.klinik-app .k-table td .k-queue { font-size: 24px; line-height: 1; }
+	.klinik-app .k-table td > .k-badge { justify-self: start; }
+	.klinik-app .k-table td::before { content: attr(data-label); color: var(--a-muted); font-size: 12px; font-weight: 600; padding-top: 2px; }
+	.klinik-app .k-table td:not([data-label])::before, .klinik-app .k-table td[data-label=""]::before { display: none; }
+	.klinik-app .k-table td:not([data-label]), .klinik-app .k-table td[data-label=""] { grid-template-columns: minmax(0, 1fr); }
+	.klinik-app .k-table td .k-actions, .klinik-app .k-table td.k-actions { justify-content: flex-start; }
+	.klinik-app .k-table td:last-child .k-btn { flex: 1; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .m-bar { transition: none; } }
+@media (max-width: 600px) {
+	/* Antrean dan Masuk sudah ada di bilah bawah; kepala halaman klinik cukup satu baris. */
+	.cn { flex-wrap: nowrap; }
+	.klinik-app .cn-brand { min-width: 0; font-size: 15px; }
+	.klinik-app .cn-brand span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.cn nav { flex-wrap: nowrap; }
+	.klinik-app .cn nav .cn-link { display: none; }
+	.klinik-app .cn-cta { white-space: nowrap; padding: 9px 12px; }
+	.klinik-app .m-bar a.m-bar-main { white-space: nowrap; font-size: 13px; }
+}
+
+.cl-price { margin-top: 6px !important; color: var(--a-ink) !important; font-weight: 700; font-size: 14px; }
+.cl-price span { display: block; color: var(--a-muted); font-weight: 600; font-size: 12px; }

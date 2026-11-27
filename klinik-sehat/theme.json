@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 2,
+	"settings": {
+		"appearanceTools": true,
+		"color": {
+			"palette": [
+				{ "slug": "primary", "name": "Utama", "color": "#0f5c4d" },
+				{ "slug": "ink", "name": "Teks", "color": "#17211e" },
+				{ "slug": "paper", "name": "Latar", "color": "#f6f4ee" },
+				{ "slug": "sun", "name": "Aksen", "color": "#f2c14e" }
+			]
+		},
+		"layout": { "contentSize": "760px", "wideSize": "1160px" },
+		"typography": {
+			"fontFamilies": [
+				{ "slug": "jakarta", "name": "Plus Jakarta Sans", "fontFamily": "'Plus Jakarta Sans', system-ui, sans-serif" }
+			]
+		}
+	}
+}

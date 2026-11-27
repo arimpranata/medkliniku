@@ -1,0 +1,48 @@
+{
+  "items": {
+    "klinik-manager": {
+      "name": "Klinik Manager",
+      "type": "plugin",
+      "version": "1.9.2",
+      "package": "https://raw.githubusercontent.com/arimpranata/medkliniku/main/dist/klinik-manager.zip",
+      "requires": "6.4",
+      "requires_php": "7.4",
+      "tested": "6.8",
+      "date": "2026-11-27",
+      "changelog": "Pembaruan otomatis dari GitHub; laporan praktik (askep, Admin 1–5, Form 1–12); alamat Bali; estimasi biaya; reset data; tampilan ponsel."
+    },
+    "klinik-demo-data": {
+      "name": "Klinik Demo Data",
+      "type": "plugin",
+      "version": "1.2.4",
+      "package": "https://raw.githubusercontent.com/arimpranata/medkliniku/main/dist/klinik-demo-data.zip",
+      "requires": "6.2",
+      "requires_php": "7.4",
+      "tested": "6.8",
+      "date": "2026-11-27",
+      "changelog": "Pembaruan otomatis dari GitHub; contoh estimasi biaya layanan."
+    },
+    "kliniku-site": {
+      "name": "Kliniku",
+      "type": "theme",
+      "version": "2.2.3",
+      "package": "https://raw.githubusercontent.com/arimpranata/medkliniku/main/dist/kliniku-site.zip",
+      "requires": "6.4",
+      "requires_php": "7.4",
+      "tested": "6.8",
+      "date": "2026-11-27",
+      "changelog": "Pembaruan otomatis dari GitHub; wording sesuai web live; tampilan ponsel geser jari."
+    },
+    "klinik-sehat": {
+      "name": "Klinik Sehat",
+      "type": "theme",
+      "version": "1.4.3",
+      "package": "https://raw.githubusercontent.com/arimpranata/medkliniku/main/dist/klinik-sehat.zip",
+      "requires": "6.4",
+      "requires_php": "7.4",
+      "tested": "6.8",
+      "date": "2026-11-27",
+      "changelog": "Pembaruan otomatis dari GitHub."
+    }
+  }
+}
